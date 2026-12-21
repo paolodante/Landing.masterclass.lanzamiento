@@ -1204,7 +1204,7 @@ form.addEventListener('submit',function(ev){
   var q=new URLSearchParams(location.search);
   var data={nombre:nombre,whatsapp:'+56'+wsp,fecha:new Date().toISOString(),utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||''};
   var eventId='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8); data.event_id=eventId;
-  if(typeof fbq==='function'){fbq('track','Lead',{content_name:'Masterclass IA Dropshipping'},{eventID:eventId})}
+  if(typeof fbq==='function'){fbq('track','CompleteRegistration',{content_name:'Masterclass IA Dropshipping',status:true,value:0,currency:'CLP'},{eventID:'reg'+eventId.slice(4)});fbq('track','Lead',{content_name:'Masterclass IA Dropshipping'},{eventID:eventId})}
   if(WEBHOOK_URL){fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).catch(function(){})}
   irAlGrupo(nombre,data);
 });
